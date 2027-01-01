@@ -1,30 +1,65 @@
 extends Node
-## 배경 음악. 잔잔한 겹과 싸움 겹을 늘 함께 틀고, 웨이브가 오면 싸움 겹을 키운다.
+## 배경 음악. 부른 곡으로 부드럽게 넘어간다.
+## 쉬는 시간이 끝날 때마다 처음부터 다시 나오지 않도록, 물러난 곡은 그 자리에서 멈춰 기다린다.
 
-const _QUIET := -60.0
+## 곡마다 [크기(dB), 되풀이할 때 돌아갈 곳(초)]. 돌아갈 곳이 음수면 한 번만 튼다.
+## 돌아갈 곳은 tools/build_audio.py가 곡을 구우며 알려 준다.
+const TRACKS: Dictionary[StringName, Array] = {
+	&"calm": [-9.0, 39.3578],
+	&"battle_grassland": [-8.0, 3.9938],
+	&"battle_canyon": [-8.0, 4.0403],
+	&"battle_snow": [-8.0, 0.0],
+	&"battle_lava": [-8.0, 0.0],
+	&"boss": [-7.0, 0.0],
+	&"win": [-5.0, -1.0],
+	&"lose": [-5.0, -1.0],
+}
+## 1초에 줄어드는 정도와 커지는 정도.
+const _OUT := 0.9
+const _IN := 1.6
 
-## 0이면 잔잔하게, 1이면 싸움.
-var heat := 0.0
+var now: StringName = &"calm"
 
-var _calm := AudioStreamPlayer.new()
-var _fight := AudioStreamPlayer.new()
-var _now := 0.0
+var _players: Dictionary[StringName, AudioStreamPlayer] = {}
+var _gain: Dictionary[StringName, float] = {}
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	for pair: Array in [[_calm, preload("res://assets/audio/music_calm.wav")], [_fight, preload("res://assets/audio/music_fight.wav")]]:
-		var p: AudioStreamPlayer = pair[0]
-		var s: AudioStreamWAV = pair[1]
-		s.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		s.loop_end = int(s.get_length() * s.mix_rate)
+	for id in TRACKS:
+		var s: AudioStreamOggVorbis = load("res://assets/audio/music/%s.ogg" % id)
+		s.loop = TRACKS[id][1] >= 0.0
+		s.loop_offset = maxf(0.0, TRACKS[id][1])
+		var p := AudioStreamPlayer.new()
 		p.stream = s
-		p.volume_db = _QUIET
+		p.bus = &"Music"
 		add_child(p)
-		p.play()
+		_players[id] = p
+		_gain[id] = 0.0
+		if not s.loop: # 승리와 패배 곡이 끝나면 평소 곡으로 돌아온다
+			p.finished.connect(func() -> void:
+				if now == id:
+					play(&"calm"))
+
+
+func play(id: StringName) -> void:
+	if id == now:
+		return
+	now = id
+	if TRACKS[id][1] < 0.0:
+		_gain[id] = 1.0
+		_players[id].stream_paused = false
+		_players[id].play()
 
 
 func _process(delta: float) -> void:
-	_now = move_toward(_now, heat, delta * 0.7)
-	_calm.volume_db = lerpf(-19.0, -24.0, _now) if Save.sound else _QUIET
-	_fight.volume_db = linear_to_db(maxf(0.001, _now)) - 15.0 if Save.sound else _QUIET
+	for id in _players:
+		var on := id == now and Save.sound
+		_gain[id] = move_toward(_gain[id], 1.0 if on else 0.0, delta * (_IN if on else _OUT))
+		var p := _players[id]
+		p.stream_paused = _gain[id] <= 0.0
+		if _gain[id] <= 0.0:
+			continue
+		if not p.playing and TRACKS[id][1] >= 0.0:
+			p.play()
+		p.volume_db = linear_to_db(sin(_gain[id] * PI / 2.0)) + TRACKS[id][0]

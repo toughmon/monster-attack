@@ -7,6 +7,8 @@ const _JUMP := 8.4
 const _DODGE_TIME := 0.36
 const _DODGE_SPEED := 15.0
 const _DODGE_REFILL := 1.9
+## 땅에 따라 다른 발소리. 없으면 흙과 풀을 밟는 소리.
+const _STEPS: Dictionary[StringName, StringName] = { &"snow": &"step_snow", &"lava": &"step_stone" }
 const _RESPAWN := 6.0
 ## 안 맞고 이만큼 지나면 체력이 차오른다.
 const _REST := 5.0
@@ -139,7 +141,7 @@ func _move(dt: float) -> void:
 		if not grounded and _fall < -6.0:
 			rig.play(&"land")
 			arena.fx.puff(position, 0.45, Color(arena.fx.dust, 0.8), 4, 1.5, 0.2)
-			Sfx.play(&"step")
+			_step_sound()
 		position.y = floor_y
 		_fall = 0.0
 		grounded = true
@@ -150,6 +152,11 @@ func _move(dt: float) -> void:
 		if _step > 1.5:
 			_step = 0.0
 			arena.fx.step_dust(position)
+			_step_sound()
+
+
+func _step_sound() -> void:
+	Sfx.play(_STEPS.get(arena.stage.id, &"step"))
 
 
 func _pose(dt: float) -> void:

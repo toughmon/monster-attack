@@ -80,7 +80,7 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	Controls.active = false
-	Music.heat = 0.0
+	Music.play(&"calm")
 
 
 func _process(delta: float) -> void:
@@ -122,7 +122,8 @@ func step(dt: float) -> void:
 	drops.tick(dt)
 	if state == State.PLAY:
 		director.tick(dt)
-		Music.heat = 0.0 if director.resting else 1.0
+		if state == State.PLAY: # 이 걸음에 승패가 갈렸으면 끝 곡을 덮지 않는다
+			Music.play(director.tune())
 	scenery.tick(dt)
 	fx.tick(dt)
 	RenderingServer.global_shader_parameter_set(&"player_spot", player.position)
@@ -452,8 +453,9 @@ func end(won: bool) -> void:
 	_won = won
 	_ending = 2.4 if won else 2.0
 	slow_motion(0.5)
-	Sfx.play(&"win" if won else &"lose")
+	Music.play(&"win" if won else &"lose")
 	if not won:
+		Sfx.play(&"bigboom", gate_point())
 		scenery.gate_fall()
 		fx.explode(gate_point() + Vector3(0, 1.5, 0), 4.5)
 

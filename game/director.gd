@@ -65,6 +65,17 @@ func busy_portals() -> Array[int]:
 	return out
 
 
+## 지금 어울리는 음악.
+func tune() -> StringName:
+	if resting:
+		return &"calm"
+	for m in arena.monsters:
+		if m.boss and not m.dead:
+			return &"boss"
+	var own := StringName("battle_%s" % arena.stage.id)
+	return own if Music.TRACKS.has(own) else &"battle_grassland"
+
+
 func _begin() -> void:
 	wave += 1
 	resting = false

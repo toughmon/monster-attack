@@ -268,7 +268,7 @@ func announce_wave(wave: int, waves: int) -> void:
 func announce_elite(m: Monster) -> void:
 	_boss_lag.value = 1.0
 	_flash_text("%s 등장!" % m.data.title, Vector2(root.size.x / 2, root.size.y * 0.40), 60, Color("ff7a6a"), 1.3)
-	Sfx.play(&"roar")
+	Sfx.play(&"boss" if m.boss else &"roar")
 
 
 func _flash_text(text: String, at: Vector2, font: int, color: Color, hold: float) -> void:

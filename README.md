@@ -60,7 +60,7 @@ godot --headless --path . --fixed-fps 30 -s res://tests/play.gd -- 0 elf-archer 
 | `core/` | 저장, 소리, 입력, 화면 전환, 그림 찾기 |
 | `models/` | 캐릭터(`.glb`, 뼈 있음), 성과 나무와 탑(`models/built/`) |
 | `shaders/` | 만화 채색, 먹선, 땅, 풀, 하늘, 포털, 바닥 예고 |
-| `tools/` | 모델, 무늬, 효과음을 만드는 스크립트 |
+| `tools/` | 모델, 무늬, 소리를 만드는 스크립트 |
 | `archive/` | 예전에 만든 판(웹, 2D). 게임에는 쓰지 않으니 지워도 된다 |
 
 ## 몬스터 추가하기
@@ -75,4 +75,9 @@ godot --headless --path . --fixed-fps 30 -s res://tests/play.gd -- 0 elf-archer 
 - 캐릭터의 3D 모양: 원화를 TripoSG(MIT)로 바꿨다. 원화에 없는 뒷면은 SDXL(CreativeML Open RAIL++-M)과 MV-Adapter(Apache-2.0)로, 땅 무늬는 SDXL로 그렸다. AI가 만든 그림이니 스토어에 올릴 때 그렇게 밝혀야 한다.
 - 성, 탑, 나무, 바위: `tools/gen3d/`의 스크립트로 블렌더에서 지었다.
 - 글꼴: Black Han Sans, Do Hyeon(OFL). 라이선스 글은 `assets/fonts/`에 있다.
-- 효과음과 배경 음악: `tools/build_sfx.py`, `tools/build_music.py`가 합성한다. 같은 이름의 파일로 바꾸면 그대로 쓰인다.
+- 효과음과 배경 음악: 모두 CC0로 공개된 실제 녹음과 연주다. 곡과 묶음, 만든 이는 [assets/audio/CREDITS.md](assets/audio/CREDITS.md)에 있다.
+
+## 소리 바꾸기
+
+- 파일만 바꾸려면 `assets/audio/<이름>_<번호>.wav`를 같은 이름으로 덮어쓴다. 변형 수와 크기는 `core/sfx.gd`의 `SOUNDS`에서, 곡의 크기와 되풀이 자리는 `core/music.gd`의 `TRACKS`에서 고친다.
+- 겹치는 재료부터 바꾸려면 CREDITS의 묶음을 `폴더 이름`대로 풀어 놓고 `tools/build_audio.py`를 블렌더로 돌린다.

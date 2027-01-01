@@ -16,7 +16,7 @@ func _initialize() -> void:
 	_controls = root.get_node(^"Controls")
 	_save.path = "user://test_rules.json"
 	_save.sound = false
-	for t: Callable in [_data, _save_file, _terrain, _monsters, _blocks, _player, _towers, _boons, _gate, _boss, _shots, _pause, _keyboard, _touch, _camera]:
+	for t: Callable in [_data, _save_file, _terrain, _monsters, _blocks, _player, _towers, _boons, _gate, _boss, _shots, _sounds, _pause, _keyboard, _touch, _camera]:
 		await t.call()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(_save.path))
 	print("RULES 통과 %d  실패 %d" % [_pass, _fail])
@@ -307,6 +307,49 @@ func _shots() -> void:
 	m.hurt(1e6, { dir = Vector3.BACK, at = m.chest() })
 	_run(a, 5.0)
 	_ok("주인 잃은 탄도 끝난다", a.shots.is_empty())
+
+
+func _sounds() -> void:
+	var sfx := root.get_node(^"Sfx")
+	var music := root.get_node(^"Music")
+	# 코드가 부르는 이름은 모두 있고, 파일 수가 적어 둔 변형 수와 같다
+	var call_name := RegEx.create_from_string("&\"(\\w+)\"")
+	for folder: String in ["game", "hud", "ui"]:
+		for file in DirAccess.get_files_at("res://" + folder):
+			if not file.ends_with(".gd"):
+				continue
+			for line in FileAccess.get_file_as_string("res://%s/%s" % [folder, file]).split("\n"):
+				if "Sfx.play(" in line:
+					for m in call_name.search_all(line.get_slice("Sfx.play(", 1)):
+						_ok("소리 %s (%s)" % [m.get_string(1), file], sfx.SOUNDS.has(StringName(m.get_string(1))))
+	var files := Array(DirAccess.get_files_at("res://assets/audio")).filter(func(f: String) -> bool: return f.ends_with(".wav"))
+	var want := 0
+	for id: StringName in sfx.SOUNDS:
+		want += sfx.SOUNDS[id][0]
+		for i: int in sfx.SOUNDS[id][0]:
+			_ok("%s_%d.wav" % [id, i + 1], "%s_%d.wav" % [id, i + 1] in files)
+	_ok("남는 소리 파일이 없다", files.size() == want)
+	for id: StringName in music.TRACKS:
+		var s: AudioStream = load("res://assets/audio/music/%s.ogg" % id)
+		_ok("곡 %s" % id, s != null and s.get_length() > music.TRACKS[id][1] + 20.0)
+	# 상황에 맞는 곡이 나온다
+	var a := await _battle(3)
+	_run(a, 0.1)
+	_ok("쉬는 동안은 잔잔한 곡", music.now == &"calm")
+	a.director.rest = 0.0
+	_run(a, 0.1)
+	_ok("웨이브가 오면 그 전장의 곡", music.now == &"battle_lava")
+	_spawn(a, &"boss", Vector3(0, 0, -10))
+	_run(a, 0.1)
+	_ok("우두머리가 나오면 우두머리 곡", music.now == &"boss")
+	a.end(false)
+	_run(a, 0.1)
+	_ok("지면 패배 곡", music.now == &"lose")
+	a = await _battle(0)
+	await process_frame
+	_ok("판을 떠나면 잔잔한 곡", music.now == &"calm")
+	a.end(true)
+	_ok("이기면 승리 곡", music.now == &"win")
 
 
 func _pause() -> void:
