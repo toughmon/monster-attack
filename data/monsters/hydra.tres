@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" path="res://data/monster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hydra"
+title = "히드라"
+color = Color(0.2471, 0.7843, 0.7216, 1)
+hp = 2000.0
+speed = 1.9
+height = 3.0
+radius = 1.5
+mass = 6.0
+move = 4
+damage = 25.0
+reach = 16.0
+interval = 2.6
+windup = 0.8
+aggro = 19.0
+gate_damage = 9
+gold = 60
+head = 0.62
+elite = true

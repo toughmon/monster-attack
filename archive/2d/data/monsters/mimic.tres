@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" path="res://data/monster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mimic"
+title = "미믹"
+threat = 1
+hp = 520.0
+atk = 30.0
+interval = 1.2
+speed = 88.0
+height = 140.0
+reach = 100.0
+gate_damage = 2
+gold = 50
+rush = true
+weak_to = Dictionary[StringName, float]({
+&"assassin": 2.2
+})
+counter = "암살자"

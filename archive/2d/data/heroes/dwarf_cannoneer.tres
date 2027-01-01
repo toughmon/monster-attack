@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://data/hero_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dwarf-cannoneer"
+title = "드워프 포수"
+role = "장갑 파괴"
+color = Color(0.8784, 0.5412, 0.2039, 1)
+hp = 760.0
+atk = 92.0
+interval = 2.0
+reach = 640.0
+lane_reach = 1
+hits_air = false
+guard = 0.1
+attack = 4
+front_row = false
+skill_title = "산탄포"
+skill_desc = "앞쪽 넓은 범위를 쏘고 밀쳐낸다. 장갑 무시"
+skill_cooldown = 12.0
+ult_title = "거대 포탄"
+ult_desc = "큰 폭발을 일으키고 장갑을 부순다"
+ult_icon = &"fx-explosion"

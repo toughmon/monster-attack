@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" path="res://data/monster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shadow-knight"
+title = "그림자 기사"
+threat = 3
+hp = 1100.0
+atk = 72.0
+interval = 1.5
+speed = 54.0
+height = 192.0
+reach = 130.0
+gate_damage = 2
+gold = 34
+armor = 0.2
+shield = 420.0
+charge = true
+weak_to = Dictionary[StringName, float]({
+&"paladin": 1.8,
+&"swordsman": 1.5
+})
+counter = "성기사+용사"

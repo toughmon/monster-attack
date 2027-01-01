@@ -1,0 +1,295 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://data/stage_data.gd" id="1"]
+[ext_resource type="Script" path="res://data/wave_data.gd" id="2"]
+[ext_resource type="Script" path="res://data/spawn_group.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ground/ash.webp" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/ground/cobble.webp" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/ground/basalt.webp" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/pictures/lava.webp" id="pic"]
+
+[sub_resource type="Resource" id="w1_1"]
+script = ExtResource("3")
+monster = &"skeleton"
+portal = 1
+count = 12
+gap = 0.45
+at = 0.0
+
+[sub_resource type="Resource" id="w1_2"]
+script = ExtResource("3")
+monster = &"goblin"
+portal = 2
+count = 10
+gap = 0.4
+at = 6.0
+
+[sub_resource type="Resource" id="w1"]
+script = ExtResource("2")
+groups = Array[ExtResource("3")]([SubResource("w1_1"), SubResource("w1_2")])
+
+[sub_resource type="Resource" id="w2_1"]
+script = ExtResource("3")
+monster = &"shadow-knight"
+portal = 1
+count = 2
+gap = 0.55
+at = 0.0
+
+[sub_resource type="Resource" id="w2_2"]
+script = ExtResource("3")
+monster = &"harpy"
+portal = 0
+count = 16
+gap = 0.34
+at = 3.0
+
+[sub_resource type="Resource" id="w2_3"]
+script = ExtResource("3")
+monster = &"dark-mage"
+portal = 2
+count = 5
+gap = 1.03
+at = 5.0
+
+[sub_resource type="Resource" id="w2_4"]
+script = ExtResource("3")
+monster = &"harpy"
+portal = 1
+count = 12
+gap = 0.4
+at = 11.0
+
+[sub_resource type="Resource" id="w2"]
+script = ExtResource("2")
+groups = Array[ExtResource("3")]([SubResource("w2_1"), SubResource("w2_2"), SubResource("w2_3"), SubResource("w2_4")])
+
+[sub_resource type="Resource" id="w3_1"]
+script = ExtResource("3")
+monster = &"golem"
+portal = 0
+count = 3
+gap = 3.06
+at = 0.0
+
+[sub_resource type="Resource" id="w3_2"]
+script = ExtResource("3")
+monster = &"wyvern"
+portal = 2
+count = 3
+gap = 2.75
+at = 3.0
+
+[sub_resource type="Resource" id="w3_3"]
+script = ExtResource("3")
+monster = &"goblin"
+portal = 1
+count = 19
+gap = 0.25
+at = 6.0
+
+[sub_resource type="Resource" id="w3_4"]
+script = ExtResource("3")
+monster = &"goblin"
+portal = 2
+count = 14
+gap = 0.35
+at = 12.0
+
+[sub_resource type="Resource" id="w3"]
+script = ExtResource("2")
+groups = Array[ExtResource("3")]([SubResource("w3_1"), SubResource("w3_2"), SubResource("w3_3"), SubResource("w3_4")])
+
+[sub_resource type="Resource" id="w4_1"]
+script = ExtResource("3")
+monster = &"shadow-knight"
+portal = 1
+count = 3
+gap = 3.43
+at = 0.0
+
+[sub_resource type="Resource" id="w4_2"]
+script = ExtResource("3")
+monster = &"orc"
+portal = 0
+count = 7
+gap = 1.25
+at = 3.0
+
+[sub_resource type="Resource" id="w4_3"]
+script = ExtResource("3")
+monster = &"dark-mage"
+portal = 2
+count = 6
+gap = 1.03
+at = 6.0
+
+[sub_resource type="Resource" id="w4"]
+script = ExtResource("2")
+groups = Array[ExtResource("3")]([SubResource("w4_1"), SubResource("w4_2"), SubResource("w4_3")])
+
+[sub_resource type="Resource" id="w5_1"]
+script = ExtResource("3")
+monster = &"lich"
+portal = 0
+count = 1
+gap = 0.8
+at = 0.0
+
+[sub_resource type="Resource" id="w5_2"]
+script = ExtResource("3")
+monster = &"hydra"
+portal = 2
+count = 1
+gap = 0.8
+at = 2.0
+
+[sub_resource type="Resource" id="w5_3"]
+script = ExtResource("3")
+monster = &"skeleton"
+portal = 1
+count = 24
+gap = 0.25
+at = 6.0
+
+[sub_resource type="Resource" id="w5_4"]
+script = ExtResource("3")
+monster = &"mimic"
+portal = 1
+count = 4
+gap = 1.08
+at = 16.0
+
+[sub_resource type="Resource" id="w5_5"]
+script = ExtResource("3")
+monster = &"skeleton"
+portal = 2
+count = 19
+gap = 0.35
+at = 14.0
+
+[sub_resource type="Resource" id="w5"]
+script = ExtResource("2")
+groups = Array[ExtResource("3")]([SubResource("w5_1"), SubResource("w5_2"), SubResource("w5_3"), SubResource("w5_4"), SubResource("w5_5")])
+
+[sub_resource type="Resource" id="w6_1"]
+script = ExtResource("3")
+monster = &"shadow-knight"
+portal = 1
+count = 5
+gap = 2.75
+at = 0.0
+
+[sub_resource type="Resource" id="w6_2"]
+script = ExtResource("3")
+monster = &"wyvern"
+portal = 0
+count = 3
+gap = 2.75
+at = 4.0
+
+[sub_resource type="Resource" id="w6_3"]
+script = ExtResource("3")
+monster = &"golem"
+portal = 2
+count = 3
+gap = 3.06
+at = 6.0
+
+[sub_resource type="Resource" id="w6_4"]
+script = ExtResource("3")
+monster = &"harpy"
+portal = 1
+count = 20
+gap = 0.29
+at = 14.0
+
+[sub_resource type="Resource" id="w6_5"]
+script = ExtResource("3")
+monster = &"harpy"
+portal = 2
+count = 16
+gap = 0.4
+at = 15.0
+
+[sub_resource type="Resource" id="w6"]
+script = ExtResource("2")
+groups = Array[ExtResource("3")]([SubResource("w6_1"), SubResource("w6_2"), SubResource("w6_3"), SubResource("w6_4"), SubResource("w6_5")])
+
+[sub_resource type="Resource" id="w7_1"]
+script = ExtResource("3")
+monster = &"boss"
+portal = 1
+count = 1
+gap = 0.8
+at = 0.0
+
+[sub_resource type="Resource" id="w7_2"]
+script = ExtResource("3")
+monster = &"skeleton"
+portal = 0
+count = 19
+gap = 0.4
+at = 12.0
+
+[sub_resource type="Resource" id="w7_3"]
+script = ExtResource("3")
+monster = &"goblin"
+portal = 2
+count = 19
+gap = 0.3
+at = 22.0
+
+[sub_resource type="Resource" id="w7_4"]
+script = ExtResource("3")
+monster = &"dark-mage"
+portal = 0
+count = 5
+gap = 1.37
+at = 34.0
+
+[sub_resource type="Resource" id="w7_5"]
+script = ExtResource("3")
+monster = &"skeleton"
+portal = 1
+count = 14
+gap = 0.35
+at = 16.0
+
+[sub_resource type="Resource" id="w7"]
+script = ExtResource("2")
+groups = Array[ExtResource("3")]([SubResource("w7_1"), SubResource("w7_2"), SubResource("w7_3"), SubResource("w7_4"), SubResource("w7_5")])
+
+[resource]
+script = ExtResource("1")
+id = &"lava"
+title = "용암 마왕성"
+subtitle = "마왕군 대장군이 직접 성문을 노린다"
+picture = ExtResource("pic")
+recommend = 10
+clear_gold = 600
+hp_scale = 3.0
+damage_scale = 2.0
+cast = Array[StringName]([&"shadow-knight", &"wyvern", &"lich", &"hydra", &"boss"])
+waves = Array[ExtResource("2")]([SubResource("w1"), SubResource("w2"), SubResource("w3"), SubResource("w4"), SubResource("w5"), SubResource("w6"), SubResource("w7")])
+path_left = PackedVector2Array(-20, -45, -22, -32, -14, -22, -19, -9, -10, 2, -6, 15, 0, 31)
+path_center = PackedVector2Array(0, -47, -4, -35, 3, -23, -2, -11, 1, 1, -1, 15, 0, 31)
+path_right = PackedVector2Array(20, -45, 15, -34, 21, -21, 14, -10, 16, 3, 6, 16, 0, 31)
+pads = PackedVector2Array(-12, 11, 7, 7.5, -7.5, -7, 7, -8, -13, -31, 9, -30)
+map_seed = 67
+ground = ExtResource("t0")
+path = ExtResource("t1")
+cliff = ExtResource("t2")
+grass_colors = PackedColorArray(0.4157, 0.2902, 0.2745, 1, 0.3216, 0.2275, 0.2353, 1)
+tall = Array[StringName]([&"obsidian", &"obsidian", &"deadtree"])
+small = Array[StringName]([&"obsidian", &"obsidian", &"deadtree"])
+grass_density = 0.12
+sky_top = Color(0.1098, 0.06275, 0.1412, 1)
+sky_horizon = Color(0.7843, 0.2824, 0.1647, 1)
+sun_color = Color(1, 0.7686, 0.6275, 1)
+sun_energy = 1.35
+sun_angle = Vector2(-40, -140)
+ambient = Color(0.6275, 0.549, 0.6902, 1)
+fog = Color(0.4157, 0.1647, 0.1725, 1)
+fog_density = 0.008
+weather = "ember"

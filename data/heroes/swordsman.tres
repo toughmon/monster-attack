@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://data/hero_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"swordsman"
+title = "용사"
+role = "근접 · 돌파"
+about = "적진에 뛰어들어 베고 검기를 날린다. 벤 만큼 오래 버틴다."
+color = Color(0.8471, 0.2706, 0.2275, 1)
+hp = 360.0
+speed = 6.8
+height = 1.7
+attack_title = "연속 베기"
+damage = 46.0
+rate = 2.2
+skill_title = "회전 베기"
+skill_desc = "주위의 적을 모두 베어 띄운다"
+skill_cooldown = 5.5
+skill_icon = &"fx-shadow-slash"
+ult_title = "성검 낙하"
+ult_desc = "하늘에서 성검이 떨어진다"
+ult_icon = &"fx-holy-sword"

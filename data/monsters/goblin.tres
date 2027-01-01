@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" path="res://data/monster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"goblin"
+title = "고블린 도적"
+color = Color(1, 0.8471, 0.2902, 1)
+hp = 78.0
+speed = 5.6
+height = 1.3
+radius = 0.42
+mass = 0.7
+move = 0
+damage = 12.0
+reach = 1.5
+interval = 1.1
+windup = 0.32
+aggro = 13.0
+gate_damage = 1
+gold = 4

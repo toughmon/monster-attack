@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://data/hero_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"paladin"
+title = "성기사"
+role = "탱커"
+color = Color(0.9098, 0.7765, 0.3529, 1)
+hp = 1500.0
+atk = 34.0
+interval = 1.2
+reach = 200.0
+lane_reach = 0
+hits_air = false
+guard = 0.3
+attack = 1
+front_row = true
+skill_title = "보호막"
+skill_desc = "아군 전원에게 8초 동안 보호막"
+skill_cooldown = 14.0
+ult_title = "빛의 성역"
+ult_desc = "6초 동안 아군과 성문이 피해를 받지 않는다"
+ult_icon = &"fx-sanctuary"

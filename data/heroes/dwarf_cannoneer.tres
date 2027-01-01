@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://data/hero_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dwarf-cannoneer"
+title = "드워프 포수"
+role = "근거리 · 넉백"
+about = "산탄으로 코앞의 적을 쓸어 내고 밀어낸다. 몸이 튼튼하다."
+color = Color(0.8784, 0.4784, 0.2039, 1)
+hp = 380.0
+speed = 5.8
+height = 1.5
+attack_title = "산탄"
+damage = 12.5
+rate = 1.25
+skill_title = "폭탄 투척"
+skill_desc = "통통 튀다가 크게 터지는 폭탄"
+skill_cooldown = 7.0
+skill_icon = &"fx-cannonball"
+ult_title = "거대 포탄"
+ult_desc = "굴러가며 모두 깔아뭉개는 포탄"
+ult_icon = &"fx-explosion"

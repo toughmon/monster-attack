@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" path="res://data/monster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"orc"
+title = "오크 투사"
+threat = 0
+hp = 820.0
+atk = 52.0
+interval = 1.7
+speed = 44.0
+height = 186.0
+reach = 125.0
+gate_damage = 2
+gold = 18
+weak_to = Dictionary[StringName, float]({
+&"dwarf-cannoneer": 1.6
+})
+counter = "포수"

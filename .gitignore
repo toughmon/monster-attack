@@ -1,0 +1,13 @@
+.godot/
+.import/
+build/*
+!build/.gdignore
+*.apk
+*.aab
+*.idsig
+android/
+export_credentials.cfg
+.DS_Store
+__pycache__/
+archive/web/node_modules/
+archive/web/dist/

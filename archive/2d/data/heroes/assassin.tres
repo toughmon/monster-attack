@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://data/hero_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"assassin"
+title = "암살자"
+role = "단일 폭딜"
+color = Color(0.5412, 0.3608, 0.7843, 1)
+hp = 620.0
+atk = 46.0
+interval = 0.55
+reach = 200.0
+lane_reach = 0
+hits_air = false
+guard = 0.0
+attack = 5
+front_row = true
+skill_title = "그림자 급소"
+skill_desc = "위험한 적에게 순간이동해 급소를 찌른다"
+skill_cooldown = 8.0
+ult_title = "그림자 난무"
+ult_desc = "전장을 누비며 강한 적부터 연속으로 벤다"
+ult_icon = &"fx-shadow-slash"

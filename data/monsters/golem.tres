@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" path="res://data/monster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"golem"
+title = "석상 골렘"
+color = Color(1, 0.6039, 0.2353, 1)
+hp = 950.0
+speed = 2.0
+height = 3.1
+radius = 1.2
+mass = 5.0
+move = 2
+damage = 48.0
+reach = 3.5
+interval = 3.4
+windup = 1.15
+aggro = 10.0
+gate_damage = 7
+gold = 26
+armor = 0.55
+head = 0.72
+elite = true

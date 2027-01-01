@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" path="res://data/monster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"harpy"
+title = "하피"
+threat = 4
+hp = 210.0
+atk = 20.0
+interval = 1.2
+speed = 92.0
+height = 150.0
+reach = 100.0
+gate_damage = 1
+gold = 9
+fly = true
+lane_shift = 2
+weak_to = Dictionary[StringName, float]({
+&"elf-archer": 1.8,
+&"mage": 1.5
+})
+counter = "궁수·마법사"

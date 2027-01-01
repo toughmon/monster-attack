@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" path="res://data/monster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"boss"
+title = "마왕군 대장군"
+threat = 5
+hp = 9500.0
+atk = 80.0
+interval = 2.0
+speed = 20.0
+height = 350.0
+reach = 190.0
+gate_damage = 3
+gold = 300
+armor = 0.15
+sweep = true
+weak_to = Dictionary[StringName, float]({
+&"assassin": 1.3
+})
+counter = "전원"

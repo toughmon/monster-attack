@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" path="res://data/monster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dark-mage"
+title = "다크메이지"
+color = Color(0.6902, 0.4392, 1, 1)
+hp = 160.0
+speed = 2.6
+height = 1.8
+radius = 0.48
+mass = 0.9
+move = 3
+damage = 20.0
+reach = 17.0
+interval = 2.6
+windup = 0.75
+aggro = 21.0
+gate_damage = 1
+gold = 9
+hover = 0.15

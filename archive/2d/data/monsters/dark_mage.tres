@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" path="res://data/monster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"dark-mage"
+title = "다크메이지"
+threat = 2
+hp = 320.0
+atk = 46.0
+interval = 2.1
+speed = 50.0
+height = 176.0
+reach = 640.0
+gate_damage = 1
+gold = 14
+sniper = true
+weak_to = Dictionary[StringName, float]({
+&"assassin": 2.2,
+&"paladin": 1.5
+})
+counter = "암살자·성기사"

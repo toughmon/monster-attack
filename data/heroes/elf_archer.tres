@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://data/hero_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"elf-archer"
+title = "엘프 궁수"
+role = "연사 · 급소"
+about = "멀리서 머리를 노려 빠르게 쏜다. 공중의 적도 놓치지 않는다."
+color = Color(0.3725, 0.6824, 0.3059, 1)
+hp = 260.0
+speed = 6.9
+height = 1.72
+attack_title = "속사"
+damage = 23.0
+rate = 3.7
+skill_title = "관통 화살"
+skill_desc = "줄지어 선 적을 모두 꿰뚫는 화살"
+skill_cooldown = 6.0
+skill_icon = &"fx-arrow"
+ult_title = "화살 비"
+ult_desc = "조준한 곳에 화살이 쏟아진다"
+ult_icon = &"fx-arrow-rain"

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://data/hero_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"swordsman"
+title = "용사"
+role = "근접 딜러"
+color = Color(0.8471, 0.2627, 0.1843, 1)
+hp = 900.0
+atk = 58.0
+interval = 0.9
+reach = 210.0
+lane_reach = 0
+hits_air = false
+guard = 0.1
+attack = 0
+front_row = true
+skill_title = "회전 베기"
+skill_desc = "주변 레인의 지상 몬스터를 모두 베고 밀쳐낸다"
+skill_cooldown = 10.0
+ult_title = "성검 낙하"
+ult_desc = "가장 강한 적에게 성검을 떨어뜨려 큰 피해"
+ult_icon = &"fx-holy-sword"

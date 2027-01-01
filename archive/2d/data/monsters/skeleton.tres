@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" path="res://data/monster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"skeleton"
+title = "해골 전사"
+threat = 0
+hp = 260.0
+atk = 24.0
+interval = 1.2
+speed = 62.0
+height = 158.0
+reach = 110.0
+gate_damage = 1
+gold = 7
+weak_to = Dictionary[StringName, float]({
+&"swordsman": 1.5
+})
+counter = "용사"

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" path="res://data/monster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"lich"
+title = "리치"
+color = Color(0.4902, 1, 0.4157, 1)
+hp = 850.0
+speed = 2.3
+height = 2.4
+radius = 0.7
+mass = 2.0
+move = 3
+damage = 27.0
+reach = 19.0
+interval = 2.2
+windup = 0.7
+aggro = 22.0
+gate_damage = 4
+gold = 38
+hover = 0.25
+summon = &"skeleton"
+summon_count = 3
+summon_every = 8.0
+elite = true

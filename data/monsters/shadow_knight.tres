@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" path="res://data/monster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shadow-knight"
+title = "그림자 기사"
+color = Color(0.6588, 0.5176, 1, 1)
+hp = 760.0
+speed = 3.3
+height = 2.45
+radius = 0.72
+mass = 2.6
+move = 6
+damage = 38.0
+reach = 11.0
+interval = 3.4
+windup = 0.85
+aggro = 16.0
+gate_damage = 4
+gold = 26
+armor = 0.25

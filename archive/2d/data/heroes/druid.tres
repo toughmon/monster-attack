@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://data/hero_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"druid"
+title = "드루이드"
+role = "소환·둔화"
+color = Color(0.5608, 0.651, 0.2353, 1)
+hp = 720.0
+atk = 40.0
+interval = 1.1
+reach = 430.0
+lane_reach = 1
+hits_air = false
+guard = 0.05
+attack = 7
+front_row = false
+skill_title = "곰 소환"
+skill_desc = "위험한 레인에 길을 막는 곰을 부른다"
+skill_cooldown = 15.0
+ult_title = "숲의 분노"
+ult_desc = "뿌리로 모든 몬스터를 묶는다"
+ult_icon = &"fx-roots"

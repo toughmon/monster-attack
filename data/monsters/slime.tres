@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" path="res://data/monster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"slime"
+title = "슬라임"
+color = Color(0.4941, 0.851, 0.3412, 1)
+hp = 85.0
+speed = 3.0
+height = 1.15
+radius = 0.62
+mass = 0.8
+move = 1
+damage = 13.0
+reach = 3.2
+interval = 2.2
+windup = 0.5
+aggro = 11.0
+gate_damage = 1
+gold = 3
+head = 0.8
+split = &"slimelet"
+split_count = 2

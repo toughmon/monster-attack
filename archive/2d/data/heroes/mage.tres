@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://data/hero_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mage"
+title = "마법사"
+role = "광역 마법"
+color = Color(0.2471, 0.4706, 0.8471, 1)
+hp = 520.0
+atk = 52.0
+interval = 1.5
+reach = 640.0
+lane_reach = 1
+hits_air = true
+guard = 0.0
+attack = 2
+front_row = false
+skill_title = "화염구"
+skill_desc = "몬스터가 가장 많이 모인 곳에 화염구 폭발"
+skill_cooldown = 11.0
+ult_title = "메테오"
+ult_desc = "넓은 범위에 운석을 떨어뜨린다"
+ult_icon = &"fx-meteor"

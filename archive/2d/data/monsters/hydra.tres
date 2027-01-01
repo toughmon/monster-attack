@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" path="res://data/monster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hydra"
+title = "히드라"
+threat = 0
+hp = 2100.0
+atk = 42.0
+interval = 1.6
+speed = 32.0
+height = 190.0
+reach = 150.0
+gate_damage = 3
+gold = 45
+sweep = true
+weak_to = Dictionary[StringName, float]({
+&"mage": 1.4,
+&"dwarf-cannoneer": 1.3,
+&"druid": 1.5
+})
+counter = "광역+둔화"

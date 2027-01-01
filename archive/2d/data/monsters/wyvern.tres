@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" path="res://data/monster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wyvern"
+title = "와이번"
+threat = 4
+hp = 640.0
+atk = 40.0
+interval = 2.2
+speed = 66.0
+height = 178.0
+reach = 330.0
+gate_damage = 2
+gold = 24
+fly = true
+breath = true
+weak_to = Dictionary[StringName, float]({
+&"elf-archer": 1.8
+})
+counter = "궁수+사제"

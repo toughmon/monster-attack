@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" path="res://data/monster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"boss"
+title = "마왕군 대장군"
+color = Color(1, 0.2275, 0.2275, 1)
+hp = 9500.0
+speed = 2.5
+height = 4.8
+radius = 1.7
+mass = 20.0
+move = 7
+damage = 50.0
+reach = 5.0
+interval = 2.4
+windup = 0.9
+aggro = 60.0
+gate_damage = 14
+gold = 400
+armor = 0.15
+head = 0.74
+elite = true
