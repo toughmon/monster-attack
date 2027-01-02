@@ -72,13 +72,19 @@ def onset(x):
     return int(np.argmax(e > e.max() * 10 ** (-28 / 20))) * w
 
 
-def loudness(x, ms=60):
-    """귀에 들리는 크기. 아주 낮은 소리는 덜, 2kHz 위는 조금 더 친다."""
-    y = band(x, hp=110)
-    y = y + band(x, hp=2200) * 0.5
-    e, _ = envelope(y, 10)
-    k = max(1, min(len(e), ms // 10))
-    return 20 * np.log10(np.sqrt(np.convolve(e ** 2, np.ones(k) / k, "valid").max()) + 1e-9)
+def loudness(x):
+    """귀에 느껴지는 크기. 귀는 0.4초쯤을 모아 듣는다: 길게 이어지는 소리는 꼭대기가 낮아도 크다.
+    짧은 소리는 그 창에서 작게 나오므로 순간 크기도 함께 본다. 아주 낮은 소리는 덜, 2kHz 위는 더 친다."""
+    pad = np.zeros((int(0.4 * SR), 2))
+    y = np.concatenate([pad, x, pad])
+    y = band(y, hp=60) + band(y, hp=1800) * 0.55
+    c = np.concatenate([[0], np.cumsum((y ** 2).sum(1))])
+
+    def most(sec):
+        w = int(sec * SR)
+        return 10 * np.log10(((c[w:] - c[:-w]) / w).max() + 1e-12) - 0.7
+
+    return max(most(0.4), most(0.05) - 7.0)
 
 
 def fade(x, i, o):
@@ -132,7 +138,7 @@ def layer(l):
     return x / (np.abs(x).max() + 1e-9) * 10 ** (l["db"] / 20)
 
 
-def mix(layers, mono, room=None, grit=0.0):
+def mix(layers, mono, room=None, grit=0.0, swell=0.0):
     parts = [(int(l["at"] * SR), layer(l)) for l in layers]
     x = np.zeros((max(a + len(p) for a, p in parts), 2))
     for a, p in parts:
@@ -144,7 +150,10 @@ def mix(layers, mono, room=None, grit=0.0):
     x = band(x, hp=32)
     if grit:
         x = np.tanh(x / np.abs(x).max() * grit) / np.tanh(grit)
-    x *= 10 ** ((-13.0 - loudness(x)) / 20)
+    if swell:  # 갑자기 튀어나와 놀래지 않도록 서서히 차오르게 한다
+        n = min(len(x), int(swell * SR))
+        x[:n] *= np.sin(np.linspace(0, np.pi / 2, n))[:, None] ** 2
+    x *= 10 ** ((-18.0 - loudness(x)) / 20)
     # 튀는 꼭대기만 둥글게 눌러 담는다
     knee = 0.7
     a = np.abs(x)
@@ -178,6 +187,8 @@ SOURCES = {
     "creature": ("80 CC0 creature SFX", "rubberduck", OGA + "80-cc0-creature-sfx"),
     "cure": ("Cure Magic", "Someoneman", OGA + "cure-magic"),
     "dark": ("3 dark magic spells", "qubodup", OGA + "3-dark-magic-spells"),
+    "drums": ("Cinematic percussion loop", "Marwan Antonios", OGA + "cinematic-percussion-loop"),
+    "fireball": ("Fireball", "diligentcircle", OGA + "fireball-1"),
     "flame": ("Catching fire", "themightyglider", OGA + "catching-fire"),
     "haelspell": ("Spell sounds (CC0로 골라 씀)", "HaelDB", OGA + "spell-sounds"),
     "horn": ("Their Coming (generic horn sound)", "StumpyStrust", OGA + "their-coming-generic-horn-sound"),
@@ -310,11 +321,12 @@ SFX = {
         L(SF + "lowFrequency_explosion_001", -3, pitch=1.1),
         L(f"sfx100b/sfx100v2_stones_0{s}", -14, at=0.1),
     ] for b, p, s in (("06", 1.0, 1), ("01", 1.12, 2), ("09", 0.92, 3), ("07", 1.05, 1))], {}),
+    # 가장 자주 놀래는 소리라 날카로운 파열음은 깎고 저음과 울림으로 크기를 느끼게 한다
     "bigboom": (True, [
-        [L("bang/bang_01", 2, pitch=0.8), L("bang/cannon_02", 0, pitch=0.85), L("chunky/chunky", -4, length=2.3, out=1.9), heavy(0, db=1, pitch=0.6), L(SF + "lowFrequency_explosion_000", -4), L("sfx100b/sfx100v2_stones_01", -14, at=0.25)],
-        [L("bang/bang_09", 2, pitch=0.76), L("bang/cannon_04", 0, pitch=0.8), L("seabattle/cannon_hit", -5, length=2.1, out=1.7), heavy(1, db=1, pitch=0.6), L(SF + "lowFrequency_explosion_000", -4, pitch=1.1), L("sfx100b/sfx100v2_stones_03", -14, at=0.2)],
-        [L("bang/bang_06", 2, pitch=0.76), L("bang/cannon_01", 0, pitch=0.85), L(C + "Fire Spell Impact 1_s06", -4, start=0.47, length=2.0, out=1.6), L("chunky/chunky", -7, pitch=1.15, length=2.0, out=1.7), heavy(4, db=1, pitch=0.6)],
-    ], {}),
+        [L("bang/bang_01", -3, pitch=0.8, lp=2600), L("bang/cannon_02", -4, pitch=0.8, lp=2600), L("chunky/chunky", 0, length=2.3, out=1.9, lp=4500), heavy(0, db=-2, pitch=0.6), L(SF + "lowFrequency_explosion_000", -1), L("sfx100b/sfx100v2_stones_01", -17, at=0.25)],
+        [L("bang/bang_09", -3, pitch=0.76, lp=2600), L("bang/cannon_04", -4, pitch=0.76, lp=2600), L("seabattle/cannon_hit", 0, length=2.1, out=1.7, lp=4500), heavy(1, db=-2, pitch=0.6), L(SF + "lowFrequency_explosion_000", -1, pitch=1.1), L("sfx100b/sfx100v2_stones_03", -17, at=0.2)],
+        [L("bang/bang_06", -3, pitch=0.76, lp=2600), L("bang/cannon_01", -4, pitch=0.8, lp=2600), L(C + "Fire Spell Impact 1_s06", 0, start=0.47, length=2.0, out=1.6, lp=4500), L("chunky/chunky", -4, pitch=1.15, length=2.0, out=1.7, lp=4500), heavy(4, db=-2, pitch=0.6)],
+    ], {"swell": 0.03}),
     "arrow": (True, [[
         L(f"rpg80/wood_0{w}", -2, pitch=0.9),
         L("battle/Bow", 0, pitch=p, length=0.35, out=0.2),
@@ -338,7 +350,7 @@ SFX = {
         [L("rpg80/creature_roar_02", 0, pitch=0.78, out=0.3), L("creature/roar_02", -3, pitch=0.8, out=0.3), L("rpgpack/gutteral beast_mnstr5", -5, pitch=0.7, out=0.3)],
         [L("rpg80/creature_roar_03", 0, pitch=0.76, out=0.3), L("rpgpack/gutteral beast_mnstr14", -4, pitch=0.66, out=0.3), L("creature/monster_07", -4, pitch=0.8, out=0.3)],
         [L("rpg80/creature_monster_03", 0, pitch=0.85, out=0.3), L("rpg80/creature_roar_01", -2, at=0.1, pitch=0.72, out=0.3), L("creature/roar_03", -6, at=0.15, pitch=0.6, out=0.3)],
-    ], {"room": (-7, 1.3), "grit": 1.8}),
+    ], {"room": (-7, 1.3), "grit": 1.8, "swell": 0.15}),
     "charge": (True, [
         [L("rpg80/creature_monster_04", 0, pitch=0.8, out=0.25), L(C + "Wind Spell Impact 2_s07", -3, start=0.3, length=0.95, out=0.3, into=0.2)],
         [L("rpg80/creature_monster_03", 0, pitch=0.95, out=0.25), L(C + "Wind Spell Impact 4_s07", -3, start=0.5, length=0.95, out=0.3, into=0.2)],
@@ -380,23 +392,47 @@ SFX = {
     "step": (False, [[L(f"{SND}Sand{n}", 0, length=0.3, out=0.12), L(f"{K}footstep0{i}", -6)] for i, n in enumerate(("L1", "R1", "L2", "R2", "L3", "R3"))], {}),
     "step_snow": (False, [[L(f"{SNW}0{n}", 0, length=0.42, out=0.15)] for n in (2, 3, 5, 6, 8, 9)], {}),
     "step_stone": (False, [[L(f"{SND}Stone{n}", 0, length=0.3, out=0.12), L(f"{K}footstep0{i}", -4)] for i, n in enumerate(("L1", "R1", "L2", "R2", "L3", "R3"))], {}),
-    "ult": (False, [[
-        L("sfx100/gong_01", -3, pitch=0.7, length=1.6, out=1.1),
-        L("horn/theircoming3", -2, pitch=1.5, length=1.5, out=1.0),
-        L(C + "Healing Spell Impact 15_s08", -4, start=0.05, length=1.2, out=0.6),
-        L(SF + "lowFrequency_explosion_000", -3),
-    ]], {"room": (-12, 1.0)}),
-    # 진행과 화면
-    "wave": (False, [[
-        L("horn/theircoming3", 0, pitch=1.26, length=2.8, out=1.8),
-        L("sfx100/gong_01", -5, pitch=0.8, length=1.5, out=1.0),
-        heavy(0, db=-3, pitch=0.6),
-    ]], {"room": (-12, 1.4)}),
+    # 궁극기. 영웅마다 무엇이 올지 소리만으로 알 수 있게 한다
+    "ult_elf-archer": (False, [[  # 시위를 한껏 당겼다 놓으면 바람이 인다
+        L(K + "handleSmallLeather2", -3, pitch=0.75, length=0.48, out=0.1),
+        L(K + "creak1", -14, pitch=0.8, length=0.45, out=0.1),
+        L("battle/Bow", 0, at=0.46, pitch=0.7, length=0.6, out=0.35),
+        L(C + "Wind Spell Impact 3_s07", -2, at=0.1, start=0.05, length=1.7, out=1.0, into=0.3),
+        L(C + "Healing Spell Impact 5_s08", -7, at=0.3, start=0.15, length=1.2, out=0.8),
+    ]], {"room": (-11, 1.0), "swell": 0.06}),
+    "ult_mage": (False, [[  # 불기운이 모이고 하늘에서 떨어져 내린다
+        L("rpg80/spell_fire_04", 0, pitch=0.85, length=1.3, out=0.4, into=0.1),
+        L("dark/dark_magic/fout-03", -4, start=0.35, length=1.05, out=0.12, into=0.4, hp=500),
+        L("fireball/fireball", -1, at=0.25, pitch=0.95, length=1.1, out=0.4),
+        L("jagged/magical_4", -8, length=1.3, out=0.5),
+    ]], {"room": (-12, 1.0), "swell": 0.1}),
+    "ult_swordsman": (False, [[  # 칼을 뽑는 쇳소리가 길게 울리고 큰 칼이 내려온다
+        L("rpgpack/battle_sword-unsheathe", 0, pitch=0.8, length=0.6, out=0.2),
+        L("sword/sword.10", -4, at=0.05, pitch=0.8, length=1.2, out=0.8, hp=900),
+        L("clash/sword_clash.6", -8, at=0.3, pitch=0.6, length=1.3, out=1.0, hp=700),
+        L(C + "Healing Spell Impact 6_s08", -5, at=0.05, start=0.25, length=1.3, out=0.7, into=0.3),
+        L("battle/swish_2", -2, at=0.56, pitch=0.5),
+    ]], {"room": (-10, 1.3), "swell": 0.04}),
+    "ult_dwarf-cannoneer": (False, [[  # 철컥 장전하고 심지가 타들어 간다. 0.55초에 대포가 터진다
+        L("rpg80/lock_03", 0, pitch=0.85),
+        L("sfx100/metal_08", -1, at=0.13, pitch=0.85, length=0.6, out=0.35),
+        L("rpg80/chain_03", -9, at=0.02, length=0.5, out=0.2),
+        L("bang/fw_02", -6, at=0.16, start=0.18, length=0.42, out=0.08, into=0.08),
+        L("sfx100/metal_06", -3, at=0.38, pitch=0.9, length=0.4, out=0.25),
+    ]], {"room": (-14, 0.7)}),
+    # 진행과 화면. 조용히 쉬다가 나는 소리이므로 모두 밀려오듯 시작한다
+    "wave": (False, [[  # 몰아치는 전쟁 북과 멀리서 들리는 몬스터 떼
+        L("drums/taiko", 0, start=1.115, length=2.5, out=0.6),
+        L("drums/taiko", -3, start=1.115, length=2.5, out=0.6, hp=320),
+        L("rpgpack/gutteral beast_mnstr14", -15, at=0.7, pitch=0.75, lp=1300, into=0.15, out=0.3),
+        L("rpgpack/gutteral beast_mnstr5", -14, at=1.25, pitch=0.8, lp=1300, into=0.15, out=0.3),
+        L("rpgpack/gutteral beast_mnstr9", -15, at=1.7, pitch=0.7, lp=1300, into=0.15, out=0.3),
+    ]], {"room": (-10, 1.3), "swell": 0.9}),
     "boss": (False, [[
-        L("horn/theircoming", 0, start=3.44, length=3.0, out=1.6),
-        L("rpg80/creature_roar_03", -3, at=0.35, pitch=0.7, out=0.4),
-        L("sfx100/gong_01", -6, pitch=0.55, length=2.2, out=1.5),
-    ]], {"room": (-10, 1.6)}),
+        L("horn/theircoming", 0, start=3.44, length=3.0, out=1.6, lp=2600),
+        L("rpg80/creature_roar_03", -3, at=0.6, pitch=0.7, out=0.4),
+        L("sfx100/gong_01", -14, at=0.5, pitch=0.55, length=2.2, out=1.5, lp=3000),
+    ]], {"room": (-10, 1.6), "swell": 0.7}),
     "build": (True, [[
         L("sfx100b/sfx100v2_wood_hit_02", -4),
         L("sfx100b/sfx100v2_wood_hit_03", -3, at=0.13, pitch=1.06),

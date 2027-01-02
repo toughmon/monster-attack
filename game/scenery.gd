@@ -23,6 +23,7 @@ func setup(arena: Arena) -> void:
 	_stage = arena.stage
 	_rng.seed = _stage.map_seed * 7919
 	arena.fx.dust = _average(_stage.path).lightened(0.25)
+	arena.fx.set_fog(_stage.fog, _stage.fog_density)
 	_build_air()
 	_build_castle()
 	_build_portals()

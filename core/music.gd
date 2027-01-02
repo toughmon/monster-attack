@@ -6,17 +6,17 @@ extends Node
 ## 돌아갈 곳은 tools/build_audio.py가 곡을 구우며 알려 준다.
 const TRACKS: Dictionary[StringName, Array] = {
 	&"calm": [-9.0, 39.3578],
-	&"battle_grassland": [-8.0, 3.9938],
-	&"battle_canyon": [-8.0, 4.0403],
-	&"battle_snow": [-8.0, 0.0],
-	&"battle_lava": [-8.0, 0.0],
-	&"boss": [-7.0, 0.0],
-	&"win": [-5.0, -1.0],
-	&"lose": [-5.0, -1.0],
+	&"battle_grassland": [-9.5, 3.9938],
+	&"battle_canyon": [-9.5, 4.0403],
+	&"battle_snow": [-9.5, 0.0],
+	&"battle_lava": [-9.5, 0.0],
+	&"boss": [-9.0, 0.0],
+	&"win": [-8.0, -1.0],
+	&"lose": [-8.0, -1.0],
 }
 ## 1초에 줄어드는 정도와 커지는 정도.
 const _OUT := 0.9
-const _IN := 1.6
+const _IN := 0.5
 
 var now: StringName = &"calm"
 
@@ -47,7 +47,7 @@ func play(id: StringName) -> void:
 		return
 	now = id
 	if TRACKS[id][1] < 0.0:
-		_gain[id] = 1.0
+		_gain[id] = 0.3 # 첫 음은 들리되 갑자기 크지 않게
 		_players[id].stream_paused = false
 		_players[id].play()
 

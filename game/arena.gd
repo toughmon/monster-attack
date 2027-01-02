@@ -401,7 +401,7 @@ func on_dodged() -> void:
 func on_ult(hero: HeroData) -> void:
 	hud.ult_cut(hero)
 	slow_motion(0.3)
-	Sfx.play(&"ult")
+	Sfx.play(StringName("ult_%s" % hero.id))
 
 
 func hurt_gate(amount: float, at: Vector3) -> void:

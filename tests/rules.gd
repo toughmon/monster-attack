@@ -16,7 +16,7 @@ func _initialize() -> void:
 	_controls = root.get_node(^"Controls")
 	_save.path = "user://test_rules.json"
 	_save.sound = false
-	for t: Callable in [_data, _save_file, _terrain, _monsters, _blocks, _player, _towers, _boons, _gate, _boss, _shots, _sounds, _pause, _keyboard, _touch, _camera]:
+	for t: Callable in [_data, _save_file, _terrain, _monsters, _blocks, _player, _towers, _boons, _gate, _boss, _shots, _sounds, _shaders, _pause, _keyboard, _touch, _camera]:
 		await t.call()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(_save.path))
 	print("RULES 통과 %d  실패 %d" % [_pass, _fail])
@@ -322,6 +322,8 @@ func _sounds() -> void:
 				if "Sfx.play(" in line:
 					for m in call_name.search_all(line.get_slice("Sfx.play(", 1)):
 						_ok("소리 %s (%s)" % [m.get_string(1), file], sfx.SOUNDS.has(StringName(m.get_string(1))))
+	for hero: Resource in load("res://core/db.gd").HEROES:
+		_ok("%s의 궁극기 소리" % hero.id, sfx.SOUNDS.has(StringName("ult_%s" % hero.id)))
 	var files := Array(DirAccess.get_files_at("res://assets/audio")).filter(func(f: String) -> bool: return f.ends_with(".wav"))
 	var want := 0
 	for id: StringName in sfx.SOUNDS:
@@ -350,6 +352,15 @@ func _sounds() -> void:
 	_ok("판을 떠나면 잔잔한 곡", music.now == &"calm")
 	a.end(true)
 	_ok("이기면 승리 곡", music.now == &"win")
+
+
+## 빛을 더해 그리는 셰이더에 엔진의 안개가 켜져 있으면 투명한 곳까지 허옇게 떠서 네모난 판이 보인다.
+func _shaders() -> void:
+	for file in DirAccess.get_files_at("res://shaders"):
+		if file.ends_with(".gdshader"):
+			var code := FileAccess.get_file_as_string("res://shaders/" + file)
+			if "blend_add" in code or "blend_premul_alpha" in code:
+				_ok("%s는 안개를 끈다" % file, "fog_disabled" in code)
 
 
 func _pause() -> void:

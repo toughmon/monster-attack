@@ -45,6 +45,7 @@ var dust := Color("c8a878")
 var _bits: Array[Bit] = []
 var _live: Array[Live] = []
 var _multi := MultiMesh.new()
+var _mat := ShaderMaterial.new()
 var _flat: PlaneMesh
 var _mark_shader := preload("res://shaders/mark.gdshader")
 
@@ -52,11 +53,10 @@ var _mark_shader := preload("res://shaders/mark.gdshader")
 func _ready() -> void:
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE
-	var mat := ShaderMaterial.new()
-	mat.shader = preload("res://shaders/particle.gdshader")
-	mat.set_shader_parameter(&"sheet", preload("res://assets/fx/particles.png"))
-	mat.render_priority = 2
-	quad.material = mat
+	_mat.shader = preload("res://shaders/particle.gdshader")
+	_mat.set_shader_parameter(&"sheet", preload("res://assets/fx/particles.png"))
+	_mat.render_priority = 2
+	quad.material = _mat
 	_multi.transform_format = MultiMesh.TRANSFORM_3D
 	_multi.use_colors = true
 	_multi.use_custom_data = true
@@ -72,6 +72,12 @@ func _ready() -> void:
 	_flat.size = Vector2(2, 2)
 	_flat.subdivide_width = _QUAD_CELLS
 	_flat.subdivide_depth = _QUAD_CELLS
+
+
+## 입자에 입힐 안개. 전장의 안개와 같은 값을 준다.
+func set_fog(color: Color, density: float) -> void:
+	_mat.set_shader_parameter(&"fog_color", color)
+	_mat.set_shader_parameter(&"fog_density", density)
 
 
 func tick(dt: float) -> void:
